@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  labels:
+    app: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          # Replace 'your-dockerhub-username' with your actual username
+          image: your-dockerhub-username/chatapp-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5001
+          env:
+            # Define your environment variables here
+            # e.g., MongoDB URI, Secret Keys, etc.
+            - name: PORT
+              value: "5001"
+            - name: MONGO_URI
+              value: "mongodb://mongo-service:27017/chatapp"
+            - name: JWT_SECRET
+              value: "your_jwt_secret"
+            # If using Cloudinary
+            # - name: CLOUDINARY_URL
+            #   value: "your_cloudinary_url"
