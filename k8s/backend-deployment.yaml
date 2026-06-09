@@ -27,9 +27,6 @@ spec:
             - name: PORT
               value: "5001"
             - name: MONGO_URI
-              value: "mongodb://mongo-service:27017/chatapp"
+              value: "mongodb://admin:password123@mongo-service:27017/chatapp?authSource=admin"
             - name: JWT_SECRET
               value: "your_jwt_secret"
-            # If using Cloudinary
-            # - name: CLOUDINARY_URL
-            #   value: "your_cloudinary_url"
